@@ -1,0 +1,155 @@
+//====Zadanie1=====
+void main() {
+  var imie = "Yevhenii Semenov";
+  
+  print("Witaj w świecie Dart");
+  print("to napisal $imie");
+}
+
+//====Zadanie2=====
+void main() {
+  var imie = "Yevhenii";
+  var wiek = 18;
+  var wzrost = 184;
+  var isStudent = true;
+  print("to jest $imie, on ma $wiek lat, ma $wzrost sm wzrostu. Czy on jest studentem: $isStudent");
+}
+
+//====Zadanie3=====
+void main() {
+  var a = 5;
+  var b = 3.33;
+  print("Suma: ${a+b}");
+  print("Roznica: ${a-b}");
+  print("Iloraz: ${(a/b).toStringAsFixed(2)}");
+  print("Iloczyn: ${a*b}");
+       
+}
+        
+//====Zadanie4=====
+
+String ocenaNaStopien(int ocena){
+   if (ocena >=90){
+    return("bardzo dobry");
+  }
+  else if((ocena <= 89) && (ocena >= 75)){
+    return("dobry");
+  }
+  else if((ocena <=74) && (ocena >= 60)){
+    return("dostateczny");
+  }     
+  else{
+    return("niedostateczny");
+  }
+}
+void main() {
+
+  print(ocenaNaStopien(90));
+  print(ocenaNaStopien(75));
+  print(ocenaNaStopien(59));
+}
+       
+        
+//====Zadanie5=====Wlaczone z n
+int sumujDoN(int n){
+    var sum = 0;
+    for (int i =0; i <= n; i++){
+        sum+=i;
+    }
+    return sum;
+}
+void main(){
+    print(sumujDoN(5));
+}
+
+
+//====Zadanie6=====
+
+void main(){
+    var lista = ["jacek", "zbigniew", "zofia", "amelia", "anna"];
+    print("1. Wypisać wszystkie imiona");
+    for (var i in lista){
+        print(i);
+    }
+    
+    print("2. Wypisać tylko te zaczynające się na 'z'");
+    var ZNames = lista
+        .where((n) => n.startsWith("z"))
+        .toList();
+    print(ZNames);
+    
+    print("3. Policzyć, ile imion ma więcej niż 5 liter");
+    var longNames = lista
+        .where((n) => n.length > 5)
+        .toList();
+    print(longNames);
+}
+
+
+//====Zadanie7=====
+
+void main(){
+    var lista = [1, 2, 3, 4, 5];
+
+    var cenar = lista
+        .map((n) => n*2)
+        .toList();
+    print(cenar);
+    
+}
+
+
+
+//====Zadanie8=====
+
+void main(){
+    var lista = [12.5, 99.9, 5.0, 120.0, 45.5];
+    print("1. Wybrać tylko ceny większe niż 20.");
+    var cenaw = lista
+        .where((n) => n > 20)
+        .toList();
+    print(cenaw);
+    
+    print("2. Zwiększyć każdą z nich o 10%.  3. Wypisać nową listę");
+    var cenar = cenaw
+        .map((n) => (n + (n*0.1)))
+        .toList();
+    print(cenar);
+    
+}
+
+
+//====Zadanie9=====
+double srednia(List<int> liczby){
+    if (liczby.isEmpty){
+        return 0;
+    }
+    else{
+        var sum = liczby.reduce((a, b) => a + b);
+        return (sum/liczby.length);
+    }
+    
+}
+void main(){
+    print(srednia([10, 20]));
+    
+}
+
+
+//====Zadanie10=====
+
+void main(){
+    var lista = ["anna", "marek", "ola", "zbyszek", "karolina"];
+    
+    print("1. Wybrać imiona dłuższe niż 4 litery");
+    var listal = lista
+        .where((n) => n.length > 4)
+        .toList();
+    print(listal);
+    print("2. Zamienić je na wielkie litery 3. Wypisać wynikową lis");
+    var listau = listal
+        .map((n) => n.toUpperCase())
+        .toList();
+    print(listau);
+}
+

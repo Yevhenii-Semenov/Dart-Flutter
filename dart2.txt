@@ -1,0 +1,247 @@
+#======Zadanie1========
+class Product{
+    String nazwa;
+    int cena;
+    
+    Product(this.nazwa, this.cena);
+    
+    String opis(){
+        return "Nazwa $nazwa, cena: $cena";
+    }
+}
+
+void main() {
+  var product1 = Product("Ogorek", 10);
+  var product2 = Product("Pomidor", 15);
+  print(product1.opis());
+  print(product2.opis());
+}
+
+
+#======Zadanie2========
+class Product{
+    String nazwa;
+    int cena;
+    
+    Product({required this.nazwa, required this.cena});
+    
+    String opis(){
+        return "Nazwa $nazwa, cena: $cena";
+    }
+}
+
+void main() {
+  var product1 = Product(nazwa:"Ogorek", cena:10);
+  var product2 = Product(nazwa:"Pomidor", cena:15);
+  print(product1.opis());
+  print(product2.opis());
+}
+
+
+#======Zadanie3========
+class Product{
+    String nazwa;
+    int cena;
+    
+    Product({required this.nazwa, required this.cena});
+    
+    String opis(){
+        return "Nazwa $nazwa, cena: $cena";
+    }
+}
+
+void main() {
+    List<Product> products = [
+      Product(nazwa:"Pomidor", cena:67),
+      Product(nazwa:"ogorek", cena:43),
+      Product(nazwa:"brzoskwinia", cena:90),
+      Product(nazwa:"ziemniaki", cena:52)];
+      
+    var productssort = products
+        .where((s) => s.cena > 50)
+        .toList();
+    
+    for (var p in productssort) {
+        print(p.opis());
+    }
+}
+
+
+
+#======Zadanie4========
+class Product{
+    String nazwa;
+    int cena;
+    
+    Product({required this.nazwa, required this.cena});
+    
+    String opis(){
+        return "Nazwa $nazwa, cena: $cena";
+    }
+    
+    String toString(){
+        return "Nazwa $nazwa, cena: $cena";
+    }
+}
+
+void main() {
+    List<Product> products = [
+      Product(nazwa:"Pomidor", cena:67),
+      Product(nazwa:"ogorek", cena:43),
+      Product(nazwa:"brzoskwinia", cena:90),
+      Product(nazwa:"ziemniaki", cena:52)];
+      
+    var productssort = products
+        .where((s) => s.cena > 50)
+        .toList();
+    
+    print(productssort);
+}
+
+
+
+#======Zadanie5========
+class Product{
+    String nazwa;
+    int cena;
+    String? opiss;
+
+    Product({required this.nazwa, required this.cena, this.opiss});
+    
+    
+    String opis(){
+        return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+    }
+    
+    String toString(){
+        return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+    }
+}
+
+void main() {
+    List<Product> products = [
+      Product(nazwa:"Pomidor", cena:67, opiss:"dobry pomidor"),
+      Product(nazwa:"ogorek", cena:43),
+      Product(nazwa:"brzoskwinia", cena:90, opiss:"dobra brzoskwini"),
+      Product(nazwa:"ziemniaki", cena:52)];
+      
+    var productssort = products
+        .where((s) => s.cena > 50)
+        .toList();
+    
+    print(productssort);
+}
+
+
+
+#======Zadanie6========
+class Product {
+  String nazwa;
+  int cena;
+  String? opiss;
+
+  Product({required this.nazwa, required this.cena, this.opiss});
+
+  String opis() {
+    return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+  }
+
+  String toString() {
+    return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+  }
+}
+
+class Koszyk {
+  List<Product> produkty = [];
+
+  double policzSume() {
+    double suma = 0;
+
+    for (var p in produkty) {
+      suma += p.cena;
+    }
+
+    return suma;
+  }
+}
+
+void main() {
+  List<Product> products = [
+    Product(nazwa: "Pomidor", cena: 67, opiss: "dobry pomidor"),
+    Product(nazwa: "ogorek", cena: 43),
+    Product(nazwa: "brzoskwinia", cena: 90, opiss: "dobra brzoskwini"),
+    Product(nazwa: "ziemniaki", cena: 52)
+  ];
+
+  Koszyk koszyk = Koszyk();
+  for (var p in products) {
+    koszyk.produkty.add(p);
+  }
+  print("Suma koszyka: ${koszyk.policzSume()}");
+}
+
+
+
+//========Zadanie7==========
+class Product {
+  String nazwa;
+  double cena;
+  String? opiss;
+
+  Product({required this.nazwa, required this.cena, this.opiss});
+
+  String opis() {
+    return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+  }
+
+  String toString() {
+    return "Nazwa $nazwa, cena: $cena, opis: ${opiss ?? 'brak wartosci'}";
+  }
+}
+
+class Koszyk {
+  List<Product> produkty = [];
+
+  double policzSume() {
+    double suma = 0;
+
+    for (var p in produkty) {
+      suma += p.cena;
+    }
+
+    return suma;
+  }
+  
+  double najdrozszyProdukt() {
+    if (produkty.isEmpty) {
+      return 0;
+    }
+
+    double max = produkty[0].cena;
+
+    for (var p in produkty) {
+      if (p.cena > max) {
+        max = p.cena;
+      }
+    }
+
+    return max;
+  }
+
+}
+
+void main() {
+  List<Product> products = [
+    Product(nazwa: "Pomidor", cena: 67, opiss: "dobry pomidor"),
+    Product(nazwa: "ogorek", cena: 43),
+    Product(nazwa: "brzoskwinia", cena: 90, opiss: "dobra brzoskwini"),
+    Product(nazwa: "ziemniaki", cena: 52)
+  ];
+
+  Koszyk koszyk = Koszyk();
+  for (var p in products) {
+    koszyk.produkty.add(p);
+  }
+  print("Suma koszyka: ${koszyk.policzSume()}");
+  print("Najdroższy produkt: ${koszyk.najdrozszyProdukt()}");
+}
